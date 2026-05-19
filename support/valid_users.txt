@@ -1,0 +1,36 @@
+from django.contrib.auth.models import User
+
+User.objects.create_user(
+    username="admin@example.com",
+    email="admin@example.com",
+    password="admin123"
+)
+
+User.objects.create_user(
+    username="balamuruganappanraj@gmail.com",
+    email="balamuruganappanraj@gmail.com",
+    password="balaa1234"
+)
+
+
+see the DB data:
+python manage.py shell
+
+from django.contrib.auth.models import User
+
+# Get all users
+User.objects.all()
+
+# Print specific fields
+for user in User.objects.all():
+    print(user.id, user.username, user.email)
+
+
+
+JSON request:
+
+{
+  "email": "balamuruganappanraj@gmail.com",
+  "password": "balaa1234"
+}
+

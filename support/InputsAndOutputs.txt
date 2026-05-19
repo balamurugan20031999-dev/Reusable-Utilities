@@ -1,0 +1,120 @@
+🔹 Test Case 1: Successful Login
+
+Input
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+
+Expected Output (200 OK)
+
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "email": "admin@example.com"
+  }
+}
+
+
+🔹 Test Case 2: Missing Email
+
+Input
+
+{
+  "password": "admin123"
+}
+
+
+Expected Output (400 Bad Request)
+
+{
+  "success": false,
+  "message": "Validation error",
+  "errors": ["Email is required"]
+}
+
+🔹 Test Case 3: Invalid Email Format
+
+Input
+
+{
+  "email": "adminexample.com",
+  "password": "admin123"
+}
+
+
+Expected Output (400 Bad Request)
+
+{
+  "success": false,
+  "message": "Validation error",
+  "errors": ["Invalid email format"]
+}
+
+🔹 Test Case 4: Missing Password
+
+Input
+
+{
+  "email": "admin@example.com"
+}
+
+
+Expected Output (400 Bad Request)
+
+{
+  "success": false,
+  "message": "Validation error",
+  "errors": ["Password is required"]
+}
+
+🔹 Test Case 5: Password Too Short
+
+Input
+
+{
+  "email": "admin@example.com",
+  "password": "123"
+}
+
+
+Expected Output (400 Bad Request)
+
+{
+  "success": false,
+  "message": "Validation error",
+  "errors": ["Password must be at least 8 characters long"]
+}
+
+🔹 Test Case 6: Invalid Credentials
+
+Input
+
+{
+  "email": "user@example.com",
+  "password": "wrongpass"
+}
+
+
+Expected Output (401 Unauthorized)
+
+{
+  "success": false,
+  "message": "Invalid credentials",
+  "errors": null
+}
+
+🔹 Test Case 7: Unexpected Server Error (example)
+
+If some unhandled exception occurs:
+
+Expected Output (500 Internal Server Error)
+
+{
+  "success": false,
+  "message": "Internal server error",
+  "errors": null
+}
